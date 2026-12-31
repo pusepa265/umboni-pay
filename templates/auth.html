@@ -12,12 +12,12 @@
       <div>
         <label>Country Code</label>
         <select name="country_code">
-          <option value="+265">🇲🇼 +265 (Malawi)</option>
-          <option value="+27">🇿🇦 +27 (South Africa)</option>
-          <option value="+260">🇿🇲 +260 (Zambia)</option>
-          <option value="+254">🇰🇪 +254 (Kenya)</option>
-          <option value="+255">🇹🇿 +255 (Tanzania)</option>
-        </select>
+  <option value="+265">+265 (Malawi)</option>
+  <option value="+27">+27 (South Africa)</option>
+  <option value="+260">+260 (Zambia)</option>
+  <option value="+254">+254 (Kenya)</option>
+  <option value="+255">+255 (Tanzania)</option>
+</select>
       </div>
       <div><label>Phone Number</label><input name="phone" placeholder="0999000000" required></div>
     </div>
@@ -45,3 +45,5 @@
   </form>
 </div>
 {% endblock %}
+
+<script>(function(){var s=document.querySelector("select[name=country_code]");if(!s||document.getElementById("flag-preview"))return;var f={"+265":"MW","+27":"ZA","+260":"ZM","+254":"KE","+255":"TZ"};var c={MW:"#ce1126",ZA:"#007749",ZM:"#198a00",KE:"#bb0000",TZ:"#1eb53a"};var w=document.createElement("div");w.style.cssText="display:flex;align-items:center;gap:8px";var b=document.createElement("span");b.id="flag-preview";b.style.cssText="min-width:40px;height:26px;padding:0 6px;border-radius:5px;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff";s.parentNode.insertBefore(w,s);w.append(b,s);function sync(){var code=f[s.value]||"";b.textContent=code;b.style.background=c[code]||"var(--card-2)";b.style.display=code?"inline-flex":"none";}s.addEventListener("change",sync);sync();})();</script>
