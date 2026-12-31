@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card" style="padding: 32px;">
+  <span class="badge">KYC PROTECTED ESCROW · MALAWI</span>
+  <h1 style="font-size: 32px; margin: 12px 0 8px;">Fraud-Protected Commerce for Malawi</h1>
+  <p style="color: var(--muted); max-width: 660px;">
+    Funds are held safely until the buyer receives the parcel and shares a system-generated, single-use delivery PIN with the carrier.
+  </p>
+  <div class="grid-3" style="margin: 22px 0;">
+    <div class="card" style="margin:0; background: var(--card-2);">
+      <strong>Account-Gated Workspace</strong>
+      <p style="color:var(--muted); font-size:13px; margin:6px 0 0;">Buyers, sellers, and carriers verify identity before trading.</p>
+    </div>
+    <div class="card" style="margin:0; background: var(--card-2);">
+      <strong>Single-Use PIN Handoff</strong>
+      <p style="color:var(--muted); font-size:13px; margin:6px 0 0;">Escrow releases only after PIN verification at delivery.</p>
+    </div>
+    <div class="card" style="margin:0; background: var(--card-2);">
+      <strong>Isolated Admin Console</strong>
+      <p style="color:var(--muted); font-size:13px; margin:6px 0 0;">Manual review handles edge cases and disputes.</p>
+    </div>
+  </div>
+  <a class="btn" href="{{ url_for('auth_page') }}">Create Account to Start</a>
+  <a class="btn btn-ghost" href="{{ url_for('auth_page') }}" style="margin-left:8px;">Sign In</a>
+</section>
+{% endblock %}

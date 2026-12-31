@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid-2">
+  <form class="card" method="post">
+    <input type="hidden" name="mode" value="register">
+    <h2>Step 1: Create Account</h2>
+    <div class="grid-2">
+      <div><label>First Name</label><input name="first_name" required></div>
+      <div><label>Last Name</label><input name="last_name" required></div>
+    </div>
+    <div class="grid-2" style="margin-top:10px;">
+      <div>
+        <label>Country Code</label>
+        <select name="country_code">
+          <option value="+265">🇲🇼 +265 (Malawi)</option>
+          <option value="+27">🇿🇦 +27 (South Africa)</option>
+          <option value="+260">🇿🇲 +260 (Zambia)</option>
+          <option value="+254">🇰🇪 +254 (Kenya)</option>
+          <option value="+255">🇹🇿 +255 (Tanzania)</option>
+        </select>
+      </div>
+      <div><label>Phone Number</label><input name="phone" placeholder="0999000000" required></div>
+    </div>
+    <div style="margin-top:10px;">
+      <label>Role</label>
+      <select name="role">
+        <option value="BUYER">Buyer</option>
+        <option value="SELLER">Seller</option>
+        <option value="CARRIER">Carrier</option>
+      </select>
+    </div>
+    <div class="grid-2" style="margin-top:10px;">
+      <div><label>Password</label><input type="password" name="password" required></div>
+      <div><label>Confirm Password</label><input type="password" name="password_confirm" required></div>
+    </div>
+    <button class="btn" style="margin-top:16px;" type="submit">Continue to Step 2 (KYC)</button>
+  </form>
+
+  <form class="card" method="post">
+    <input type="hidden" name="mode" value="login">
+    <h2>Sign In</h2>
+    <div><label>Phone Number</label><input name="phone" required></div>
+    <div style="margin-top:10px;"><label>Password</label><input type="password" name="password" required></div>
+    <button class="btn btn-ghost" style="margin-top:16px;" type="submit">Sign In</button>
+  </form>
+</div>
+{% endblock %}

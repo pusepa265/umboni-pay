@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Admin KYC Review Queue</h2>
+  {% for item in pending %}
+    {% set u = item.user %}
+    {% set k = item.kyc %}
+    <div class="card" style="background: var(--card-2); margin-top: 14px;">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+        <div>
+          <h3 style="margin:0;">{{ u.first_name }} {{ u.last_name }}</h3>
+          <span class="badge">{{ u.role }}</span>
+          <span class="badge">{{ u.country_code }} {{ u.phone }}</span>
+        </div>
+        {% if k %}
+          <span class="badge">{{ k.doc_type }} · ****{{ k.doc_number_last4 }}</span>
+        {% endif %}
+      </div>
+
+      {% if k %}
+        <div class="grid-3" style="margin-top:12px; font-size:13px;">
+          <div><strong>Name on ID:</strong> {{ k.doc_first_name }} {{ k.doc_last_name }}</div>
+          <div><strong>DOB:</strong> {{ k.date_of_birth }}</div>
+          <div><strong>Issue / Expiry:</strong> {{ k.date_of_issue or '—' }} / {{ k.expiry_date }}</div>
+        </div>
+        <div class="grid-3" style="margin-top:14px;">
+          <div>
+            <label>Front of ID</label>
+            <img src="{{ url_for('static', filename='uploads/' + k.front_image_path) }}" style="width:100%; border-radius:8px; border:1px solid var(--border); max-height:220px; object-fit:cover;">
+          </div>
+          <div>
+            <label>Back of ID</label>
+            {% if k.back_image_path %}
+              <img src="{{ url_for('static', filename='uploads/' + k.back_image_path) }}" style="width:100%; border-radius:8px; border:1px solid var(--border); max-height:220px; object-fit:cover;">
+            {% else %}
+              <div style="padding:20px; border:1px dashed var(--border); border-radius:8px; color:var(--muted);">No back image</div>
+            {% endif %}
+          </div>
+          <div>
+            <label>Live Selfie</label>
+            <img src="{{ url_for('static', filename='uploads/' + k.selfie_image_path) }}" style="width:100%; border-radius:8px; border:1px solid var(--border); max-height:220px; object-fit:cover;">
+          </div>
+        </div>
+      {% else %}
+        <p style="color:var(--muted); margin-top:10px;">No KYC profile attached.</p>
+      {% endif %}
+
+      <form method="post" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+        <input type="hidden" name="user_id" value="{{ u.id }}">
+        <input name="notes" placeholder="Reviewer note (optional)" style="flex:1; min-width:200px;">
+        <button class="btn" name="decision" value="APPROVED" type="submit">Approve</button>
+        <button class="btn btn-ghost" name="decision" value="REJECTED" type="submit">Reject</button>
+      </form>
+    </div>
+  {% else %}
+    <p style="color:var(--muted);">No pending KYC submissions.</p>
+  {% endfor %}
+</div>
+{% endblock %}

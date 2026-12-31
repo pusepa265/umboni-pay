@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="card" method="post" enctype="multipart/form-data">
+  <h2>Step 2: Identity Verification (KYC)</h2>
+  <p style="color:var(--muted);">Select a document card, fill/autofill details, and attach front, back (if applicable), and selfie captures.</p>
+  <div class="grid-3" style="margin-bottom:16px;">
+    <label class="card" style="margin:0; cursor:pointer;">
+      <input type="radio" name="doc_type" value="NATIONAL_ID" checked onchange="syncDoc()"> <strong>National ID Card</strong>
+    </label>
+    <label class="card" style="margin:0; cursor:pointer;">
+      <input type="radio" name="doc_type" value="PASSPORT" onchange="syncDoc()"> <strong>Passport Card</strong>
+    </label>
+    <label class="card" style="margin:0; cursor:pointer;">
+      <input type="radio" name="doc_type" value="DRIVERS_LICENCE" onchange="syncDoc()"> <strong>Driver's Licence</strong>
+    </label>
+  </div>
+  <div class="grid-2">
+    <div><label>First Name on ID</label><input name="doc_first_name" required></div>
+    <div><label>Last Name on ID</label><input name="doc_last_name" required></div>
+    <div><label>Document Number</label><input name="doc_number" required></div>
+    <div><label>Date of Birth</label><input type="date" name="date_of_birth" required></div>
+    <div><label>Date of Issue</label><input type="date" name="date_of_issue"></div>
+    <div><label>Expiry Date</label><input type="date" name="expiry_date" required></div>
+  </div>
+  <div class="grid-3" style="margin-top:14px;">
+    <div><label>Front Capture</label><input type="file" name="front_image" accept="image/*" capture="environment" required></div>
+    <div id="backField"><label>Back Capture</label><input type="file" name="back_image" accept="image/*" capture="environment"></div>
+    <div><label>Live Selfie Capture</label><input type="file" name="selfie_image" accept="image/*" capture="user" required></div>
+  </div>
+  <button class="btn" style="margin-top:18px;" type="submit">Submit KYC for Review</button>
+</form>
+<script>
+function syncDoc() {
+  const type = document.querySelector('input[name="doc_type"]:checked').value;
+  document.getElementById('backField').style.display = type === 'PASSPORT' ? 'none' : 'block';
+}
+</script>
+{% endblock %}
