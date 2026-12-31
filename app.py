@@ -3,7 +3,7 @@ from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
 from config import Config
-from models import db, User, KYCProfile, Order, AuditLog
+from models import db, User, KYCProfile, Order, AuditLog, AdminUser, AdminOTP
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -32,18 +32,10 @@ def login_required(fn):
         return fn(*args, **kwargs)
     return wrapper
 
-def admin_required(fn):
-    @wraps(fn)
-    def wrapper(*args, **kwargs):
-        user = current_user()
-        if not user:
-            return redirect(url_for('auth_page'))
-        if not user.is_admin:
-            flash('Admin access required.', 'error')
-            return redirect(url_for('dashboard'))
-        return fn(*args, **kwargs)
-    return wrapper
+from admin_auth import admin_bp, admin_required, get_current_admin
 
+app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=True)
+app.register_blueprint(admin_bp)
 def kyc_approved_required(fn):
     @wraps(fn)
     def wrapper(*args, **kwargs):
@@ -249,14 +241,14 @@ def admin_kyc():
             target.kyc_status = decision
             if profile:
                 profile.reviewer_notes = notes
-            log_action(user.id, f'KYC_{decision}', f'user={target_id}')
+            log_action(None, f'KYC_{decision}', f'user={target_id}')
             db.session.commit()
     pending_users = User.query.filter_by(kyc_status='PENDING_REVIEW').all()
     pending = []
     for u in pending_users:
         p = KYCProfile.query.filter_by(user_id=u.id).first()
         pending.append({'user': u, 'kyc': p})
-    return render_template('admin_kyc.html', user=user, pending=pending)
+    return render_template('admin_kyc.html', user=g.current_admin, pending=pending)
 
 @app.route('/health')
 def health():
