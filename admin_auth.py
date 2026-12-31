@@ -28,7 +28,7 @@ def admin_required(view):
     return wrapped
 
 def send_admin_otp(admin, raw_code):
-    current_app.logger.info("Admin OTP dispatched for %s (expires in %s min)", admin.username, OTP_TTL_MINUTES)
+    current_app.logger.warning("DEV ADMIN OTP for %s: %s", admin.username, raw_code)
 
 @admin_bp.route("/login", methods=["GET", "POST"])
 def login():
