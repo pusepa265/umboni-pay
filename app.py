@@ -281,6 +281,15 @@ def paychangu_webhook():
         db.session.commit()
     return jsonify({'ok': True}), 200
 
+def _init_db():
+    try:
+        with app.app_context():
+            db.create_all()
+    except Exception as exc:
+        app.logger.exception("DB init skipped: %s", exc)
+
+_init_db()
+
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
