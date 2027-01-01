@@ -1,0 +1,7 @@
+.cc-dropdown { position: relative; width: 100%%; font-family: inherit; }
+.cc-trigger { width: 100%%; display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #0d1f16; color: #fff; border: 1px solid #2b4c38; border-radius: 8px; cursor: pointer; text-align: left; }
+.cc-arrow { margin-left: auto; font-size: 12px; }
+.cc-flag { width: 20px; height: 14px; object-fit: cover; border-radius: 2px; flex-shrink: 0; }
+.cc-menu { position: absolute; top: calc(100%% + 4px); left: 0; right: 0; margin: 0; padding: 4px 0; list-style: none; background: #111; border: 1px solid #2b4c38; border-radius: 8px; z-index: 50; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+.cc-menu li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; color: #fff; cursor: pointer; }
+.cc-menu li:hover { background: #2b4c38; }

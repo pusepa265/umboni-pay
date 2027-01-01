@@ -11,13 +11,16 @@
     <div class="grid-2" style="margin-top:10px;">
       <div>
         <label>Country Code</label>
-        <select name="country_code">
-  <option value="+265">+265 (Malawi)</option>
-  <option value="+27">+27 (South Africa)</option>
-  <option value="+260">+260 (Zambia)</option>
-  <option value="+254">+254 (Kenya)</option>
-  <option value="+255">+255 (Tanzania)</option>
-</select>
+<input type="hidden" name="country_code" id="countryCodeInput" value="+265" />
+<div class="cc-dropdown" id="ccDropdown">
+<button type="button" class="cc-trigger" id="ccTrigger" aria-expanded="false"><img src="https://flagcdn.com/w20/mw.png" alt="MW" class="cc-flag" id="ccSelectedFlag" /><span id="ccSelectedText">+265 (Malawi)</span><span class="cc-arrow">&#9662;</span></button>
+<ul class="cc-menu" id="ccMenu" hidden>
+<li data-code="+265" data-flag="https://flagcdn.com/w20/mw.png" data-label="+265 (Malawi)"><img src="https://flagcdn.com/w20/mw.png" alt="MW" class="cc-flag" /> +265 (Malawi)</li>
+<li data-code="+27" data-flag="https://flagcdn.com/w20/za.png" data-label="+27 (South Africa)"><img src="https://flagcdn.com/w20/za.png" alt="ZA" class="cc-flag" /> +27 (South Africa)</li>
+<li data-code="+260" data-flag="https://flagcdn.com/w20/zm.png" data-label="+260 (Zambia)"><img src="https://flagcdn.com/w20/zm.png" alt="ZM" class="cc-flag" /> +260 (Zambia)</li>
+<li data-code="+254" data-flag="https://flagcdn.com/w20/ke.png" data-label="+254 (Kenya)"><img src="https://flagcdn.com/w20/ke.png" alt="KE" class="cc-flag" /> +254 (Kenya)</li>
+<li data-code="+255" data-flag="https://flagcdn.com/w20/tz.png" data-label="+255 (Tanzania)"><img src="https://flagcdn.com/w20/tz.png" alt="TZ" class="cc-flag" /> +255 (Tanzania)</li>
+</ul></div>
       </div>
       <div><label>Phone Number</label><input name="phone" placeholder="0999000000" required></div>
     </div>
@@ -44,6 +47,7 @@
     <button class="btn btn-ghost" style="margin-top:16px;" type="submit">Sign In</button>
   </form>
 </div>
-<script>(function(){var s=document.querySelector("select[name=country_code]");if(!s||document.getElementById("flag-preview"))return;var svgNS="http://www.w3.org/2000/svg";function mkSvg(parts){var g=document.createElementNS(svgNS,"svg");g.setAttribute("viewBox","0 0 30 20");g.setAttribute("width","24");g.setAttribute("height","16");g.style.cssText="border-radius:2px;flex:0 0 auto;display:block";parts.forEach(function(d){var el=document.createElementNS(svgNS,d[0]);for(var k in d[1])el.setAttribute(k,d[1][k]);g.appendChild(el);});return g;}var flags={"+265":[["rect",{width:30,height:20,fill:"#000"}],["rect",{y:6.6,width:30,height:6.8,fill:"#ce1126"}],["rect",{y:13.4,width:30,height:6.6,fill:"#339e35"}]],"+27":[["rect",{width:30,height:10,fill:"#e03c31"}],["rect",{y:10,width:30,height:10,fill:"#001489"}],["polygon",{points:"0,0 13.5,10 0,20",fill:"#007749"}]],"+260":[["rect",{width:30,height:20,fill:"#198a00"}],["rect",{x:22.5,width:7.5,height:20,fill:"#ef7d00"}],["rect",{x:22.5,y:5,width:7.5,height:5,fill:"#000"}],["rect",{x:22.5,y:10,width:7.5,height:5,fill:"#ce1126"}]],"+254":[["rect",{width:30,height:6,fill:"#000"}],["rect",{y:6,width:30,height:8,fill:"#bb0000"}],["rect",{y:14,width:30,height:6,fill:"#006600"}]],"+255":[["rect",{width:30,height:20,fill:"#1eb53a"}],["polygon",{points:"0,20 30,0 30,7 10,20",fill:"#fcd116"}],["polygon",{points:"0,20 30,3.5 30,20 5.5,20",fill:"#00a3dd"}]]};var w=document.createElement("div");w.style.cssText="display:flex;align-items:center;gap:8px";var b=document.createElement("span");b.id="flag-preview";b.style.cssText="height:30px;padding:0 8px;border-radius:6px;border:1px solid rgba(163,230,53,.35);background:#0d2b20;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#fff;flex:0 0 auto";var ic=document.createElement("span");ic.style.display="inline-flex";var tx=document.createElement("span");b.append(ic,tx);s.parentNode.insertBefore(w,s);w.append(b,s);function sync(){var parts=flags[s.value];if(!parts){b.style.display="none";return;}ic.replaceChildren(mkSvg(parts));tx.textContent=s.value;b.style.display="inline-flex";}s.addEventListener("change",sync);sync();})();</script>
+<link rel="stylesheet" href="/static/cc-dropdown.css">
+<script src="/static/cc-dropdown.js"></script>
 {% endblock %}
 
