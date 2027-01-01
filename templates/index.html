@@ -21,7 +21,7 @@
     </div>
   </div>
   <a class="btn" href="{{ url_for('auth_page') }}">Create Account to Start</a>
-  <a class="btn btn-ghost" href="{{ url_for('auth_page') }}" style="margin-left:8px;">Sign In</a>
+  <a class="btn btn-ghost" href="{{ url_for('auth_page', mode='login') }}" style="margin-left:8px;">Sign In</a>
 </section>
 {% endblock %}
 <link rel="stylesheet" href="/static/brand-logo.css">

@@ -55,5 +55,13 @@
 <script src="/static/role-cards.js"></script>
 <link rel="stylesheet" href="/static/brand-logo.css">
 <script src="/static/brand-logo.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (new URLSearchParams(window.location.search).get("mode") === "login") {
+    const loginTab = document.querySelector('[data-tab="login"], [data-mode="login"], #loginTab, #tab-login, [onclick*="login"]');
+    if (loginTab) loginTab.click();
+  }
+});
+</script>
 {% endblock %}
 
