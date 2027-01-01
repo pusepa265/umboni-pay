@@ -1,4 +1,5 @@
-.umboni-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #f0fdf4; font-weight: 700; letter-spacing: -0.01em; line-height: 1; }
-.umboni-brand-frame { width: 38px; height: 38px; flex: 0 0 38px; padding: 3px; border-radius: 10px; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 0 0 1px rgba(163, 230, 53, 0.35); }
-.umboni-brand-frame img { width: 32px !important; height: 32px !important; max-width: 32px !important; max-height: 32px !important; object-fit: contain; display: block; }
-.umboni-brand-label { font-size: 16px; color: #ffffff; white-space: nowrap; }
+.umboni-brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; flex-shrink: 0; }
+.umboni-brand-frame { height: 52px; max-width: 148px; padding: 4px 10px; border-radius: 12px; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 0 0 1px rgba(163, 230, 53, 0.4); }
+.umboni-brand-frame img { height: 100%% !important; width: auto !important; max-width: 100%% !important; max-height: 100%% !important; object-fit: contain; display: block; }
+.umboni-brand-label { display: none; }
+@media (max-width: 600px) { .umboni-brand-frame { height: 44px; max-width: 124px; padding: 3px 8px; } }
