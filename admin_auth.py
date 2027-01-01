@@ -32,9 +32,9 @@ def admin_required(view):
 
 def _admin_otp_recipient(admin) -> str:
     return (
-        getattr(admin, "email", None)
-        or os.environ.get("ADMIN_OTP_EMAIL")
+        os.environ.get("ADMIN_OTP_EMAIL")
         or os.environ.get("ADMIN_EMAIL")
+        or getattr(admin, "email", None)
         or ""
     ).strip()
 
@@ -42,8 +42,7 @@ def send_admin_otp(admin, raw_code):
     import json, os, urllib.error, urllib.request
     from flask import current_app
     api_key = (os.environ.get("RESEND_API_KEY") or "").strip()
-    env_recipient = (os.environ.get("ADMIN_OTP_EMAIL") or "").strip()
-    recipient = (env_recipient or _admin_otp_recipient(admin) or getattr(admin, "email", "") or "").strip()
+    recipient = _admin_otp_recipient(admin)
     sender = (os.environ.get("MAIL_FROM") or "onboarding@resend.dev").strip()
     if not api_key or not recipient:
         current_app.logger.warning("Admin OTP email skipped: missing RESEND_API_KEY or recipient")
