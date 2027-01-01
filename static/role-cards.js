@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function^(^) {
+document.addEventListener("DOMContentLoaded", function() {
   const s = document.querySelector('select[name="role"]');
   if (!s || document.getElementById("roleCards")) return;
   const ic = {
@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function^(^) {
     btn.type = "button";
     btn.className = "role-card";
     btn.dataset.value = o.value;
-    btn.innerHTML = (ic[o.value.toLowerCase()] || ic.buyer) + "^<span^>" + o.textContent.trim() + "^</span^>";
+    btn.innerHTML = (ic[o.value.toLowerCase()] || ic.buyer) + "<span>" + o.textContent.trim() + "</span>";
     btn.addEventListener("click", () => {
       s.value = o.value;
       s.dispatchEvent(new Event("change", { bubbles: true }));
