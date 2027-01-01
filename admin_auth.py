@@ -57,12 +57,16 @@ def send_admin_otp(admin, raw_code):
         f"It expires in {OTP_TTL_MINUTES} minutes."
     )
 
-    port = int(os.environ.get("SMTP_PORT", "587"))
-    with smtplib.SMTP(smtp_host, port, timeout=15) as server:
-        server.starttls()
-        server.login(smtp_user, smtp_pass)
-        server.send_message(msg)
-    return True
+       port = int(os.environ.get("SMTP_PORT", "587"))
+    try:
+        with smtplib.SMTP(smtp_host, port, timeout=15) as server:
+            server.starttls()
+            server.login(smtp_user, smtp_pass)
+            server.send_message(msg)
+        return True
+    except Exception:
+        current_app.logger.exception("Failed to send Admin OTP email to %s", recipient)
+        return False
 
 @admin_bp.route("/login", methods=["GET", "POST"])
 def login():
