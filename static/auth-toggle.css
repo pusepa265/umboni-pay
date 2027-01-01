@@ -1,0 +1,6 @@
+.auth-single { max-width: 460px; margin: 24px auto; }
+.auth-switch { display: flex; gap: 8px; margin-bottom: 16px; background: #0d1f16; padding: 4px; border-radius: 10px; border: 1px solid #2b4c38; }
+.auth-switch button { flex: 1; padding: 10px; border: none; border-radius: 8px; background: transparent; color: #a3e635; font-weight: 600; cursor: pointer; }
+.auth-switch button.active { background: #1a3a28; color: #fff; }
+.auth-swap-note { margin-top: 14px; font-size: 14px; color: #cbd5e1; text-align: center; }
+.auth-swap-note a { color: #a3e635; text-decoration: none; font-weight: 600; cursor: pointer; }
