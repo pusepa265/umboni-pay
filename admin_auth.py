@@ -39,39 +39,24 @@ def _admin_otp_recipient(admin) -> str:
     ).strip()
 
 def send_admin_otp(admin, raw_code):
-    recipient = _admin_otp_recipient(admin)
-    current_app.logger.info("Admin OTP generated for %s (expires in %s min)", admin.username, OTP_TTL_MINUTES)
-
-    smtp_host = (os.environ.get("SMTP_HOST") or "").strip()
-    smtp_user = (os.environ.get("SMTP_USER") or "").strip()
-    smtp_pass = (os.environ.get("SMTP_PASS") or "").strip()
-    mail_from = (os.environ.get("MAIL_FROM") or smtp_user).strip()
-
-    if not recipient or not smtp_host or not smtp_user or not smtp_pass:
-        current_app.logger.warning("Admin OTP email skipped: missing SMTP or recipient config.")
+    import json, os, urllib.request
+    from flask import current_app
+    api_key = (os.environ.get("RESEND_API_KEY") or "").strip()
+    recipient = (_admin_otp_recipient(admin) or os.environ.get("ADMIN_OTP_EMAIL") or getattr(admin, "email", "") or "umbonipay@gmail.com").strip()
+    sender = (os.environ.get("MAIL_FROM") or "onboarding@resend.dev").strip()
+    if not api_key or not recipient:
+        current_app.logger.warning("Admin OTP email skipped: missing RESEND_API_KEY or recipient")
         return False
-
-    msg = EmailMessage()
-    msg["Subject"] = "Umboni Pay Admin Login OTP"
-    msg["From"] = mail_from
-    msg["To"] = recipient
-    msg.set_content(
-        f"Your Umboni Pay admin login OTP is: {raw_code}\n"
-        f"It expires in {OTP_TTL_MINUTES} minutes."
-    )
-
-    port = int(os.environ.get("SMTP_PORT", "587"))
+    payload = {"from": sender, "to": [recipient], "subject": "Umboni Pay Admin OTP", "text": f"Your 6-character Umboni Pay admin verification code is: {raw_code}"}
+    req = urllib.request.Request("https://api.resend.com/emails", data=json.dumps(payload).encode("utf-8"), headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json", "User-Agent": "umboni-pay/1.0"}, method="POST")
     try:
-        with smtplib.SMTP(smtp_host, port, timeout=15) as server:
-            server.starttls()
-            server.login(smtp_user, smtp_pass)
-            server.send_message(msg)
-        return True
-    except Exception:
-        current_app.logger.exception("Failed to send Admin OTP email to %s", recipient)
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return 200 <= resp.status < 300
+    except Exception as exc:
+        current_app.logger.warning("Failed to send Admin OTP email: %s", exc)
         return False
 
-@admin_bp.route("/login", methods=["GET", "POST"])
+
 def login():
     if get_current_admin() is not None:
         return redirect("/admin/kyc")
