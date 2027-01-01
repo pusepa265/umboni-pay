@@ -27,35 +27,84 @@ def admin_required(view):
         return view(*args, **kwargs)
     return wrapped
 
+def _admin_otp_recipient(admin) -> str:
+    return (
+        getattr(admin, "email", None)
+        or os.environ.get("ADMIN_OTP_EMAIL")
+        or os.environ.get("ADMIN_EMAIL")
+        or ""
+    ).strip()
+
 def send_admin_otp(admin, raw_code):
-    current_app.logger.info("Admin OTP dispatched for %s (expires in %s min)", admin.username, OTP_TTL_MINUTES)
+    recipient = _admin_otp_recipient(admin)
+    current_app.logger.info("Admin OTP generated for %s (expires in %s min)", admin.username, OTP_TTL_MINUTES)
+
+    smtp_host = (os.environ.get("SMTP_HOST") or "").strip()
+    smtp_user = (os.environ.get("SMTP_USER") or "").strip()
+    smtp_pass = (os.environ.get("SMTP_PASS") or "").strip()
+    mail_from = (os.environ.get("MAIL_FROM") or smtp_user).strip()
+
+    if not recipient or not smtp_host or not smtp_user or not smtp_pass:
+        current_app.logger.warning("Admin OTP email skipped: missing SMTP or recipient config.")
+        return False
+
+    msg = EmailMessage()
+    msg["Subject"] = "Umboni Pay Admin Login OTP"
+    msg["From"] = mail_from
+    msg["To"] = recipient
+    msg.set_content(
+        f"Your Umboni Pay admin login OTP is: {raw_code}\n"
+        f"It expires in {OTP_TTL_MINUTES} minutes."
+    )
+
+    port = int(os.environ.get("SMTP_PORT", "587"))
+    with smtplib.SMTP(smtp_host, port, timeout=15) as server:
+        server.starttls()
+        server.login(smtp_user, smtp_pass)
+        server.send_message(msg)
+    return True
 
 @admin_bp.route("/login", methods=["GET", "POST"])
 def login():
     if get_current_admin() is not None:
         return redirect("/admin/kyc")
     if request.method == "POST":
-        username = (request.form.get("username") or "").strip().lower()
+        identifier = (request.form.get("email") or request.form.get("username") or "").strip().lower()
         password = request.form.get("password") or ""
-        admin = AdminUser.query.filter_by(username=username, is_active=True).first()
+
+        admin = None
+        if hasattr(AdminUser, "email"):
+            admin = AdminUser.query.filter_by(email=identifier, is_active=True).first()
+        if not admin:
+            admin = AdminUser.query.filter_by(username=identifier, is_active=True).first()
+
         if not admin or not admin.check_password(password):
             flash("Invalid admin credentials.", "error")
             return render_template("admin/login.html"), 401
+
         AdminOTP.query.filter_by(admin_user_id=admin.id, consumed_at=None).update({"consumed_at": utcnow()})
         raw_otp = generate_alnum_otp()
         salt = secrets.token_hex(16)
-        otp_record = AdminOTP(admin_user_id=admin.id, otp_salt=salt, code_hash=hash_otp(raw_otp, salt), expires_at=utcnow() + timedelta(minutes=OTP_TTL_MINUTES))
+        otp_record = AdminOTP(
+            admin_user_id=admin.id,
+            otp_salt=salt,
+            code_hash=hash_otp(raw_otp, salt),
+            expires_at=utcnow() + timedelta(minutes=OTP_TTL_MINUTES),
+        )
         db.session.add(otp_record)
         db.session.commit()
-        send_admin_otp(admin, raw_otp)
+
+        sent = send_admin_otp(admin, raw_otp)
         session.pop("admin_id", None)
         session["pending_admin_id"] = admin.id
         session["pending_admin_otp_id"] = otp_record.id
         session["admin_next_url"] = request.args.get("next") or "/admin/kyc"
-        flash("Enter the 6-character code sent to your admin channel.", "info")
+        if sent:
+            flash("Enter the 6-character code sent to the Umboni Pay email.", "info")
+        else:
+            flash("OTP generated, but email delivery is not configured yet.", "error")
         return redirect(url_for("admin_auth.verify_otp"))
     return render_template("admin/login.html")
-
 @admin_bp.route("/verify-otp", methods=["GET", "POST"])
 def verify_otp():
     pending_admin_id = session.get("pending_admin_id")
