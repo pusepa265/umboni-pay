@@ -1,3 +1,6 @@
+import os
+import smtplib
+from email.message import EmailMessage
 from datetime import timedelta
 import secrets
 from functools import wraps
@@ -57,7 +60,7 @@ def send_admin_otp(admin, raw_code):
         f"It expires in {OTP_TTL_MINUTES} minutes."
     )
 
-       port = int(os.environ.get("SMTP_PORT", "587"))
+    port = int(os.environ.get("SMTP_PORT", "587"))
     try:
         with smtplib.SMTP(smtp_host, port, timeout=15) as server:
             server.starttls()
