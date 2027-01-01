@@ -57,6 +57,7 @@ def send_admin_otp(admin, raw_code):
         return False
 
 
+@admin_bp.route("/login", methods=["GET", "POST"])
 def login():
     if get_current_admin() is not None:
         return redirect("/admin/kyc")
