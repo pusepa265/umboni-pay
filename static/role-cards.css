@@ -1,0 +1,7 @@
+.role-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+.role-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 8px; border-radius: 10px; border: 1px solid #2b4c38; background: #0d1f16; color: #d1fae5; font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease; }
+.role-card:hover { border-color: #84cc16; background: #132c1f; }
+.role-card.is-selected { border-color: #a3e635; background: #1a3a28; color: #ffffff; box-shadow: 0 0 0 1px #a3e635; }
+.role-card svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.role-select-hidden { position: absolute; opacity: 0; pointer-events: none; width: 0; height: 0; }
+@media (max-width: 480px) { .role-cards { grid-template-columns: 1fr; } }
