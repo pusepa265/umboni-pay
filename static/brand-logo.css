@@ -1,4 +1,4 @@
-.umboni-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #f0fdf4; font-weight: 700; letter-spacing: -0.01em; }
-.umboni-brand-frame { height: 38px; padding: 3px 8px; border-radius: 10px; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1px rgba(163, 230, 53, 0.35); }
-.umboni-brand-frame img { height: 100%%; width: auto; object-fit: contain; display: block; }
-.umboni-brand-label { font-size: 16px; color: #ffffff; }
+.umboni-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #f0fdf4; font-weight: 700; letter-spacing: -0.01em; line-height: 1; }
+.umboni-brand-frame { width: 38px; height: 38px; flex: 0 0 38px; padding: 3px; border-radius: 10px; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 0 0 1px rgba(163, 230, 53, 0.35); }
+.umboni-brand-frame img { width: 32px !important; height: 32px !important; max-width: 32px !important; max-height: 32px !important; object-fit: contain; display: block; }
+.umboni-brand-label { font-size: 16px; color: #ffffff; white-space: nowrap; }
