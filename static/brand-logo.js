@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function ^(^) {
   const logoUrl = "/static/umboni-logo.png";
   let icon = document.querySelector('link[rel~="icon"]');
   if (!icon) {
@@ -14,4 +14,11 @@ document.addEventListener("DOMContentLoaded", function () {
   brandLink.innerHTML =
     '<span class="umboni-brand-frame"><img src="/static/umboni-logo.png" alt="umboni pay logo"></span>' +
     '<span class="umboni-brand-label">umboni pay</span>';
+  const img = brandLink.querySelector("img");
+  if (img) {
+    img.addEventListener("error", function () {
+      const frame = brandLink.querySelector(".umboni-brand-frame");
+      if (frame) frame.style.display = "none";
+    });
+  }
 });
