@@ -39,10 +39,11 @@ def _admin_otp_recipient(admin) -> str:
     ).strip()
 
 def send_admin_otp(admin, raw_code):
-    import json, os, urllib.request
+    import json, os, urllib.error, urllib.request
     from flask import current_app
     api_key = (os.environ.get("RESEND_API_KEY") or "").strip()
-    recipient = (_admin_otp_recipient(admin) or os.environ.get("ADMIN_OTP_EMAIL") or getattr(admin, "email", "") or "umbonipay@gmail.com").strip()
+    env_recipient = (os.environ.get("ADMIN_OTP_EMAIL") or "").strip()
+    recipient = (env_recipient or _admin_otp_recipient(admin) or getattr(admin, "email", "") or "").strip()
     sender = (os.environ.get("MAIL_FROM") or "onboarding@resend.dev").strip()
     if not api_key or not recipient:
         current_app.logger.warning("Admin OTP email skipped: missing RESEND_API_KEY or recipient")
@@ -52,12 +53,15 @@ def send_admin_otp(admin, raw_code):
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             return 200 <= resp.status < 300
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", "replace")
+        current_app.logger.warning("Failed to send Admin OTP email to %s from %s: %s %s", recipient, sender, exc, body)
+        return False
     except Exception as exc:
-        current_app.logger.warning("Failed to send Admin OTP email: %s", exc)
+        current_app.logger.warning("Failed to send Admin OTP email to %s: %s", recipient, exc)
         return False
 
 
-@admin_bp.route("/login", methods=["GET", "POST"])
 def login():
     if get_current_admin() is not None:
         return redirect("/admin/kyc")
