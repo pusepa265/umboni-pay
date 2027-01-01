@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function ^(^) {
+document.addEventListener("DOMContentLoaded", function () {
   const logoUrl = "/static/umboni-logo.png";
   let icon = document.querySelector('link[rel~="icon"]');
   if (!icon) {
